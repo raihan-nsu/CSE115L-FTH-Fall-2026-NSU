@@ -25,7 +25,7 @@ void(){
 }
 
 <math.h> math header file
-
+for pie: M_PI
 for power calculation: pow(number,power);
 for square root result = sqrt(number);
 for cubic root reslt = ctrt(number);
@@ -33,4 +33,15 @@ for cubic root reslt = ctrt(number);
 % for modulas and last digit
 / to find other digit
 
+
+File: 
+1. W mode can write file and create file if file not available
+2. r mode read files
+3. a mode:
+   w mode clears file and saves only new content.
+   a mode adds ne content and keeps old too
+4. fprintf(""); to write inside file.
+5. needs loop to read file.
+   fscanf(""); to read a file.
+6. fclose(); to close file. need to close everytime after reading or writing.
 
