@@ -6,3 +6,6 @@
 *desktop.ini
 /.vscode
 /build
+/tmp
+/.tmp
+*/tmp
