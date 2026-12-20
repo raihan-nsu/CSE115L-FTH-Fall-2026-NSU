@@ -1,159 +1,237 @@
 #include<stdio.h>
+#include<string.h>
 
+#define max_student 1000
 
-struct User
+struct Student
 {
     int id;
-    char name[50];
-    char category[10];
+    char name[30];
     char department[5];
-}user[1000];
-int nuser;
+}student[max_student];
+int num_student=0;
 
-struct Item
+
+void save_student()
+{   FILE *fptr;
+    fptr = fopen("student.txt", "w");
+    for (int i =0; i <num_student; i++){
+        fprintf(fptr,"%d %s %s\n", student[i].id,student[i].name, student[i].department);
+    }
+    fclose(fptr);
+}
+
+void load_student()
+{   FILE *fptr;
+    fptr = fopen ("student.txt", "r");
+    while(fscanf(fptr, "%d %s %s", &student[num_student].id,student[num_student].name, student[num_student].department) !=EOF)
+    {
+        num_student++;
+    }
+    fclose(fptr);
+}
+
+
+void print_student(struct Student *p, int i, int sl)
+{
+    printf("%-6d %-9d %-25.25s %-15.15s\n", sl, p[i].id, p[i].name, p[i].department);
+}
+
+void title_student()
+{
+    printf("\n%-6s %-9s %-32s %-7s\n\n", "Sl.No.", "ID", "Name", "Department");
+}
+
+int match_id_student(int id)
+{
+    for(int i=0;i< num_student; i++)
+    {
+        if (student[i].id == id)
+            return i;
+    }
+    return -1;
+}
+
+
+void view_student()
+{
+    int i;
+    if (num_student == 0){
+        printf("No student found\n");
+        return;
+    }
+    printf("All Student:\n");
+    title_student();
+    for (i = 0; i < num_student; i++)
+    print_student(&student[i], i, i+1);
+}
+
+void add_student()
 {
     int id;
-    char name[50];
-    char category[10];
-    float rent[5];
-}item[500];
-int nitem;
+    printf("Enter student ID(7 digit): ");
+    scanf(" %d", &id); getchar();
+    if (match_id_student(id) != -1)
+    {
+        printf("student exist\n");
+        return;
+    }
+    student[num_student].id = id;
+    printf("Student name: ");
+    fgets(student[num_student].name, sizeof(student[num_student].name), stdin);
+    student[num_student].name[strcspn(student[num_student].name, "\n")] = '\0';
+    printf("Department: ");
+    fgets(student[num_student].department, sizeof(student[num_student].department), stdin);
+    student[num_student].department[strcspn(student[num_student].department, "\n")] = '\0';
+    num_student++;
+    save_student();
+    printf("Student added\n");
+}
 
-struct Borrow
-{
+void match_student(char key[])
+{   int i,j,k,count= 0;
+    
+    title_student();
+    for ( i=0; i<num_student; i++)
+    {   int found = 0;
+        for ( j =0;student[i].name[j] !='\0'; j++)
+        {
+            for ( k =0; key[k] !='\0'; k++)
+            {
+                if (student[i].name[j+k] != key[k])
+                    break;
+            }
+            if (key[k] == '\0')
+            {   found = 1;
+                break;
+            }
+        }
+    
+
+if (found==0){
+     for ( j =0;student[i].department[j] !='\0'; j++)
+        {
+            for ( k =0; key[k] !='\0'; k++)
+            {
+                if (student[i].department[j+k] != key[k])
+                    break;
+            }
+            if (key[k] == '\0')
+            {   found = 1;
+                break;
+            }
+        }
+    }
+    
+if(found==0){
+    char str[10];
+    int temp =student[i].id;
+    for (j = 0; j < 7; j++)
+    {
+    str[j] = (temp / 1000000) + '0';
+    temp = (temp % 1000000) * 10;
+    }
+str[7] = '\0';
+
+     for ( j =0; str[j]!='\0'; j++)
+        {
+         for ( k =0; key[k] !='\0'; k++)
+            {
+                if (str[j+k] != key[k])
+                break;
+            }
+            if (key[k] == '\0')
+            {   found = 1;
+                break;
+            }
+        }
+    
+}
+if (found ==1)
+        {
+        print_student(&student[i],i, i +1);
+        count++;
+        }
+}
+printf("\nTotal found: %d\n", count);
+}
+
+void search_student()
+{   char key[30];
+    printf("\nEnter ID,name ordepartment(partial or full search):\n");
+    fgets(key, sizeof(key), stdin); key[strcspn(key, "\n")] = '\0';
+    match_student(key);
+}
+
+
+void edit_student()
+{   search_student();
+    int id, new_id;
+    char new_department[5], new_name[30];
+    printf("\nEnter exact ID to edit: ");
+    scanf("%d", &id); getchar();
+    int i = match_id_student(id);
+    if (i>=0){
+    printf("New ID(7 digit): ");
+    scanf("%d", &new_id); getchar();
+    printf("New name: "); fgets(new_name, sizeof(new_name), stdin); new_name[strcspn(new_name, "\n")] = '\0';
+    printf("New department : "); fgets(new_department, sizeof(new_department), stdin); new_department[strcspn(new_department, "\n")] = '\0';
+    student[i].id = new_id;
+    strcpy(student[i].name, new_name);
+    strcpy(student[i].department, new_department);
+    save_student();
+    printf("student info edited\n");
+    }
+}
+
+void delete_student()
+{   search_student();
     int id;
-    int uid;
-    int rid;
-    int qnt;
-    int day,month,year;
-}borrow[1000];
-int nborrow;
+    printf("\nEnter exact ID to delete: ");
+    scanf("%d", &id);
+    int i = match_id_student(id);
+if (i>=0){
+    for (int j=i; j < num_student - 1; j++){
+        student[j] = student[j + 1];
+    }
+    save_student();
+    num_student--;
+    printf("student deleted.\n");
+}
+}
 
-/*
-issue_item();
-return_item();
-view_issued();
+void main()
+{   
+    load_student();
 
-void resource_menu()
-{
     int menu;
     do
     {
-        printf("\n   User Management\n");
+        printf("\n   Student Management\n");
         printf("1.View all\n");
-        printf("2.Add item\n");
-        printf("3.Search item\n");
-        printf("4. Edit item\n");
-        printf("5.Delete item\n");
-        printf(" \n  Enter 0 to back\n");
-        printf("Enter choice: ");
-        scanf(" %d", &menu);
+        printf("2.Add Student\n");
+        printf("3.Search Student\n");
+        printf("4.Edit Student\n");
+        printf("5.Delete Student\n");
+        printf("Enter 0 to back\n");
+        printf("\nEnter choice: ");
+        scanf(" %d", &menu); getchar();
 
         switch (menu)
         {
         case 0:  
         break;
-        case 1: view_item();
+        case 1: view_student();
         break;
-        case 2:add_item();
+        case 2:add_student();
         break;
-        case 3:search_item();
+        case 3:search_student();
         break;
-        case 4: edit_item();
+        case 4: edit_student();
         break;
-        case 5:delete_item();
-        break;
-        default: printf("Invalid choice.\n");
-        }
-    } while(menu !=0);
-}
-*/
-
-
-void print_user(struct User *u, int sl)
-{
-    printf("%-6d %-9d %-25.25s %-18.18s %-15.15s\n", sl, u[i].id, u[i].name, u[i].category, u[i].department);
-}
-
-void view_user(){
-    for (int i=0; i <nuser; i++)
-        printMember(&user[i], i +1);
-}
-
-add_user();
-search_user();
-edit_user();
-delete_user();
-
-void user_menu()
-{
-    int menu;
-    do
-    {
-        printf("\n   User Management\n");
-        printf("1.View all\n");
-        printf("2.Add User\n");
-        printf("3.Search User\n");
-        printf("4. Edit User\n");
-        printf("5.Delete User\n");
-        printf(" \n  Enter 0 to back\n");
-        printf("Enter choice: ");
-        scanf(" %d", &menu);
-
-        switch (menu)
-        {
-        case 0:  
-        break;
-        case 1: view_user();
-        break;
-        case 2:add_user();
-        break;
-        case 3:search_user();
-        break;
-        case 4: edit_user();
-        break;
-        case 5:delete_user();
+        case 5:delete_student();
         break;
         default: printf("Invalid choice.\n");
         }
     } while(menu !=0);
-}
-
-
-int main()
-{
-    int menu;
-
-    do {
-        printf("Main Menu\n\n");
-        printf("1.User Management\n");
-        printf("2.Lab Resources Management\n");
-        printf("3.Issue Item\n");
-        printf("4.Return Item and Bill\n");
-        printf("5.View issued item\n");
-        printf("\n   Enter 0 to exit\n ");
-        printf("Enter choice: \n");
-        scanf(" %d", &menu);
-    
-    
-    switch (menu)
-        {
-        case 0:printf("Exit\n");
-        break;
-        case 1:user_menu();
-        break;
-        case 2: resource_menu();
-        break;
-        case 3:issue_item();
-        break;
-        case 4:return_item();
-        break;
-        case 5: view_issued();
-        break;
-        default: 
-        printf("Invalid Menu\n");
-        }
-    }while (menu!=0);
-
-    return 0;
 }
