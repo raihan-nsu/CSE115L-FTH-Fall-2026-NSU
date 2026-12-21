@@ -56,24 +56,27 @@ int match_id_student(int id)
 void view_student()
 {   printf("\n\n       ## View Student ##\n");
     if (num_student == 0){
-        printf("No student found\n");
+        printf("\nNo Student found\n");
         return;
     }
     title_student();
     for (int i = 0; i < num_student; i++){
     print_student(student, i, i+1);
     }
-    printf("\nTotal student: %d\n", num_student);
+    printf("\nTotal Student: %d\n", num_student);
 }
 
 void add_student()
 {   printf("\n\n     ## Add Student ##\n\n");
     int id;
-    printf("Enter student ID(7 digit): ");
+    while(1){
+    printf("Enter Student ID(7 digit)(0 to exit):\n");
     scanf(" %d", &id); getchar();
-    if (match_id_student(id) != -1)
+    if (id == 0)
+        break;
+    else if (match_id_student(id) != -1)
     {
-        printf("student exist\n");
+        printf("Student exist\n");
         return;
     }
     student[num_student].id = id;
@@ -87,6 +90,7 @@ void add_student()
     num_student++;
     save_student();
     printf("Student added\n");
+}
 }
 
 void match_student(char key[])
@@ -159,8 +163,8 @@ printf("\nTotal found: %d\n", count);
 
 void search_student()
 {   char key[30];
-    printf("\n\n       ## Search student ##\n\n");
-    printf("Enter ID,name or department(partial or full search):\n");
+    printf("\n\n       ## Search Student ##\n\n");
+    printf("Enter ID,name or Dpepartment(partial or full search):\n");
     fgets(key, sizeof(key), stdin); key[strcspn(key, "\n")] = '\0';
     match_student(key);
 }
@@ -168,7 +172,7 @@ void search_student()
 
 void edit_student()
 {   search_student();
-    printf("\n\n      ## Edit student ##\n");
+    printf("\n\n      ## Edit Student ##\n");
     int id, new_id;
     char new_department[5], new_name[30];
     printf("\nEnter exact ID to edit: ");
@@ -184,13 +188,13 @@ void edit_student()
     strcpy(student[i].name, new_name);
     strcpy(student[i].department, new_department);
     save_student();
-    printf("student info edited\n");
+    printf("Student info edited\n");
     }
 }
 
 void delete_student()
 {   search_student();
-    printf("\n\n      ## Delete student ##\n");
+    printf("\n\n      ## Delete Student ##\n");
     int id;
     printf("\nEnter exact ID to delete: ");
     scanf("%d", &id);
@@ -199,9 +203,9 @@ if (i>=0){
     for (int j=i; j < num_student - 1; j++){
         student[j] = student[j + 1];
     }
-    save_student();
     num_student--;
-    printf("student deleted.\n");
+    save_student();
+    printf("Student deleted.\n");
 }
 }
 
