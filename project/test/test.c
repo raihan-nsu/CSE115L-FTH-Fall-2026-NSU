@@ -54,7 +54,7 @@ int match_id_student(int id)
 
 
 void view_student()
-{   printf("\n\n         View Student\n");
+{   printf("\n\n       ## View Student ##\n");
     if (num_student == 0){
         printf("No student found\n");
         return;
@@ -67,7 +67,7 @@ void view_student()
 }
 
 void add_student()
-{   printf("\n\n       Add Student\n\n");
+{   printf("\n\n     ## Add Student ##\n\n");
     int id;
     printf("Enter student ID(7 digit): ");
     scanf(" %d", &id); getchar();
@@ -129,7 +129,7 @@ if(found==0){
     int temp =student[i].id;
     for (j = 0; j < 7; j++)
     {
-    str[j] = (temp / 1000000) + '0';
+    str[j] = (temp / 1000000) + 48;
     temp = (temp % 1000000) * 10;
     }
 str[7] = '\0';
@@ -159,7 +159,7 @@ printf("\nTotal found: %d\n", count);
 
 void search_student()
 {   char key[30];
-    printf("\n\n        Search student\n\n");
+    printf("\n\n       ## Search student ##\n\n");
     printf("Enter ID,name or department(partial or full search):\n");
     fgets(key, sizeof(key), stdin); key[strcspn(key, "\n")] = '\0';
     match_student(key);
@@ -168,7 +168,7 @@ void search_student()
 
 void edit_student()
 {   search_student();
-    printf("\n\n       Edit student:\n");
+    printf("\n\n      ## Edit student ##\n");
     int id, new_id;
     char new_department[5], new_name[30];
     printf("\nEnter exact ID to edit: ");
@@ -190,7 +190,7 @@ void edit_student()
 
 void delete_student()
 {   search_student();
-    printf("\n\n       Delete student:\n");
+    printf("\n\n      ## Delete student ##\n");
     int id;
     printf("\nEnter exact ID to delete: ");
     scanf("%d", &id);
@@ -212,7 +212,7 @@ void main()
     int menu;
     do
     {
-        printf("\n     Student Management\n\n");
+        printf("\n     ## Student Management ##\n\n");
         printf("1.View all\n");
         printf("2.Add Student\n");
         printf("3.Search Student\n");
