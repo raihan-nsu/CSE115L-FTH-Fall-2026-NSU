@@ -600,9 +600,8 @@ void return_component()
     if (s < 0) return;
     printf("Enter return date(DDMMYYYY): ");
     scanf("%d", &date);
-
-    view_issued_component(id_student);
-
+    
+    view_record();
     while (1)
     {
         printf("Enter Component ID to return (0 to exit): ");
@@ -757,9 +756,9 @@ int main()
         case 3:issue_component();
         break;
         case 4:return_component();
-        break;/*
-        case 5: view_issued();
-        break;*/
+        break;
+        case 5: view_record();
+        break;
         default: 
         printf("Invalid Menu\n");
         }
