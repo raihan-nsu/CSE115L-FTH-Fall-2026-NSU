@@ -1,0 +1,537 @@
+#include<stdio.h>
+#include<string.h>
+
+#define max_student 1000
+struct Student
+{
+    int id;
+    char name[30];
+    char department[5];
+}student[max_student];
+int num_student=0;
+
+#define max_component 1000
+struct Component
+{
+    int id, stock;
+    char name[30];
+    char value[15];
+    float rent;
+}component[max_component];
+int num_component=0;
+
+
+void save_student()
+{   FILE *fptr;
+    fptr = fopen("student.txt", "w");
+    for (int i =0; i <num_student; i++){
+        fprintf(fptr,"%d %s %s\n", student[i].id,student[i].name, student[i].department);
+    }
+    fclose(fptr);
+}
+
+void load_student()
+{   FILE *fptr;
+    fptr = fopen ("student.txt", "r");
+    while(fscanf(fptr, "%d %s %s", &student[num_student].id,student[num_student].name, student[num_student].department) == 3)
+    {
+        num_student++;
+    }
+    fclose(fptr);
+}
+
+
+void save_component()
+{   FILE *fptr;
+    fptr = fopen("component.txt", "w");
+    for (int i =0; i <num_component; i++){
+        fprintf(fptr,"%d %s %s %.2f %d\n", component[i].id,component[i].name, component[i].value, component[i].rent, component[i].stock);
+    }
+    fclose(fptr);
+}
+
+void load_component()
+{   FILE *fptr;
+    fptr = fopen ("component.txt", "r");
+    while(fscanf(fptr, "%d %s %s %f %d", &component[num_component].id,component[num_component].name, component[num_component].value, &component[num_component].rent, &component[num_component].stock) == 5)
+    {
+        num_component++;
+    }
+    fclose(fptr);
+}
+
+
+void print_student(struct Student *p, int i, int sl)
+{
+    printf("%-4d %-7d  %-20s %-10s\n", sl, p[i].id, p[i].name, p[i].department);
+}
+
+void title_student()
+{
+    printf("\n%-4s %-7s  %-20s %-10s\n", "Sl.", "ID", "Name", "Department");
+}
+
+int match_id_student(int id)
+{
+    for(int i=0;i< num_student; i++)
+    {
+        if (student[i].id == id)
+            return i;
+    }
+    return -1;
+}
+
+void match_student(char key[])
+{   int i,j,k,count= 0;
+    
+    title_student();
+    for ( i=0; i<num_student; i++)
+    {   int found = 0;
+        for ( j =0;student[i].name[j] !='\0'; j++)
+        {
+            for ( k =0; key[k] !='\0'; k++)
+            {
+                if (student[i].name[j+k] != key[k])
+                    break;
+            }
+            if (key[k] == '\0')
+            {   found = 1;
+                break;
+            }
+        }
+    
+
+if (found==0){
+     for ( j =0;student[i].department[j] !='\0'; j++)
+        {
+            for ( k =0; key[k] !='\0'; k++)
+            {
+                if (student[i].department[j+k] != key[k])
+                    break;
+            }
+            if (key[k] == '\0')
+            {   found = 1;
+                break;
+            }
+        }
+    }
+    
+if(found==0){
+    char str[10];
+    int temp =student[i].id;
+    for (j = 0; j < 7; j++)
+    {
+    str[j] = (temp / 1000000) + 48;
+    temp = (temp % 1000000) * 10;
+    }
+str[7] = '\0';
+
+     for ( j =0; str[j]!='\0'; j++)
+        {
+         for ( k =0; key[k] !='\0'; k++)
+            {
+                if (str[j+k] != key[k])
+                break;
+            }
+            if (key[k] == '\0')
+            {   found = 1;
+                break;
+            }
+        }
+    
+}
+if (found ==1)
+        {
+        print_student(student,i, i +1);
+        count++;
+        }
+}
+printf("\nTotal found: %d\n", count);
+}
+
+
+void view_student()
+{   printf("\n\n       ## View Student ##\n");
+    if (num_student == 0){
+        printf("\nNo Student found\n");
+        return;
+    }
+    title_student();
+    for (int i = 0; i < num_student; i++){
+    print_student(student, i, i+1);
+    }
+    printf("\nTotal Student: %d\n", num_student);
+}
+
+void add_student()
+{   printf("\n\n     ## Add Student ##\n\n");
+    int id;
+    while(1){
+    printf("Enter Student ID(7 digit)(0 to exit):\n");
+    scanf(" %d", &id); getchar();
+    if (id == 0)
+        break;
+    else if (match_id_student(id) != -1)
+    {
+        printf("Student exist\n");
+        return;
+    }
+    student[num_student].id = id;
+    printf("Use '_' instead of space\n");
+    printf("Student name: ");
+    fgets(student[num_student].name, sizeof(student[num_student].name), stdin);
+    student[num_student].name[strcspn(student[num_student].name, "\n")] = '\0';
+    printf("Department: ");
+    fgets(student[num_student].department, sizeof(student[num_student].department), stdin);
+    student[num_student].department[strcspn(student[num_student].department, "\n")] = '\0';
+    num_student++;
+    save_student();
+    printf("Student added\n");
+}
+}
+
+
+void search_student()
+{   char key[30];
+    printf("\n\n       ## Search Student ##\n\n");
+    printf("Enter ID,name or Dpepartment(partial or full search):\n");
+    fgets(key, sizeof(key), stdin); key[strcspn(key, "\n")] = '\0';
+    match_student(key);
+}
+
+
+void edit_student()
+{   search_student();
+    printf("\n\n      ## Edit Student ##\n");
+    int id, new_id;
+    char new_department[5], new_name[30];
+    printf("\nEnter exact ID to edit: ");
+    scanf("%d", &id); getchar();
+    int i = match_id_student(id);
+    if (i>=0){
+    printf("New ID(7 digit): ");
+    scanf("%d", &new_id); getchar();
+    printf("Use '_' instead of space\n");
+    printf("New name: "); fgets(new_name, sizeof(new_name), stdin); new_name[strcspn(new_name, "\n")] = '\0';
+    printf("New department : "); fgets(new_department, sizeof(new_department), stdin); new_department[strcspn(new_department, "\n")] = '\0';
+    student[i].id = new_id;
+    strcpy(student[i].name, new_name);
+    strcpy(student[i].department, new_department);
+    save_student();
+    printf("Student info edited\n");
+    }
+}
+
+void delete_student()
+{   search_student();
+    printf("\n\n      ## Delete Student ##\n");
+    int id;
+    printf("\nEnter exact ID to delete: ");
+    scanf("%d", &id);
+    int i = match_id_student(id);
+if (i>=0){
+    for (int j=i; j < num_student - 1; j++){
+        student[j] = student[j + 1];
+    }
+    num_student--;
+    save_student();
+    printf("Student deleted.\n");
+}
+}
+
+
+void print_component(struct Component *p, int i, int sl)
+{
+    printf("%-4d %-7d %-20s %-15s %-8.2f %-5d\n", sl, p[i].id, p[i].name, p[i].value, p[i].rent, p[i].stock);
+}
+
+void title_component()
+{
+    printf("\n%-4s %-7s %-20s %-15s %-8s %-5s\n", "Sl.", "ID", "Name","Value", "Rent/day", "Stock");
+}
+
+int match_id_component(int id)
+{
+    for(int i=0;i< num_component; i++)
+    {
+        if (component[i].id == id)
+            return i;
+    }
+    return -1;
+}
+
+
+void match_component(char key[])
+{   int i,j,k,count= 0;
+    
+    title_component();
+    for ( i=0; i<num_component; i++)
+    {   int found = 0;
+        for ( j =0;component[i].name[j] !='\0'; j++)
+        {
+            for ( k =0; key[k] !='\0'; k++)
+            {
+                if (component[i].name[j+k] != key[k])
+                    break;
+            }
+            if (key[k] == '\0')
+            {   found = 1;
+                break;
+            }
+        }
+    
+
+if (found==0){
+     for ( j =0;component[i].value[j] !='\0'; j++)
+        {
+            for ( k =0; key[k] !='\0'; k++)
+            {
+                if (component[i].value[j+k] != key[k])
+                    break;
+            }
+            if (key[k] == '\0')
+            {   found = 1;
+                break;
+            }
+        }
+    }
+    
+if(found==0){
+    char str[10];
+    int temp =component[i].id;
+    for (j = 0; j < 4; j++)
+    {
+    str[j] = (temp / 1000) + 48;
+    temp = (temp %1000) * 10;
+    }
+str[4] = '\0';
+
+     for ( j =0; str[j]!='\0'; j++)
+        {
+         for ( k =0; key[k] !='\0'; k++)
+            {
+                if (str[j+k] != key[k])
+                break;
+            }
+            if (key[k] == '\0')
+            {   found = 1;
+                break;
+            }
+        }
+    
+}
+if (found ==1)
+        {
+        print_component(component,i, i +1);
+        count++;
+        }
+}
+printf("\nTotal found: %d\n", count);
+}
+
+void search_component()
+{   char key[30];
+    printf("\n\n       ## Search Component ##\n\n");
+    printf("Enter ID,name or Value(partial or full search):\n");
+    fgets(key, sizeof(key), stdin); key[strcspn(key, "\n")] = '\0';
+    match_component(key);
+}
+
+
+void view_component()
+{   printf("\n\n       ## View Component ##\n");
+    if (num_component == 0){
+        printf("\nNo Component found\n");
+        return;
+    }
+    title_component();
+    for (int i = 0; i < num_component; i++){
+    print_component(component, i, i+1);
+    }
+    printf("\nTotal Component: %d\n", num_component);
+}
+
+void add_component()
+{   printf("\n\n     ## Add Component ##\n\n");
+    int id,stock;
+    float rent;
+    while(1){
+    printf("Enter Component ID(4 digit)(0 to exit): ");
+    scanf(" %d", &id); getchar();
+    if (id == 0)
+        break;
+    else if (match_id_component(id) != -1)
+    {
+        printf("Component exist\n");
+        return;
+    }
+    component[num_component].id = id;
+    printf("Use '_' instead of space\n");
+    printf("Component name: ");
+    fgets(component[num_component].name, sizeof(component[num_component].name), stdin);
+    component[num_component].name[strcspn(component[num_component].name, "\n")] = '\0';
+    printf("Value: ");
+    fgets(component[num_component].value, sizeof(component[num_component].value), stdin);
+    component[num_component].value[strcspn(component[num_component].value, "\n")] = '\0';
+    printf("Rent/day: ");
+    scanf(" %f", &rent);
+    component[num_component].rent = rent;
+    printf("Stock: ");
+    scanf(" %d", &stock);
+    component[num_component].stock = stock;
+    num_component++;
+    save_component();
+    printf("Component added\n");
+}
+}
+
+
+void edit_component()
+{   search_component();
+    printf("\n\n      ## Edit Component ##\n");
+    int id, new_id,new_stock;
+    float new_rent;
+    char new_value[15], new_name[30];
+    printf("\nEnter exact ID to edit: ");
+    scanf("%d", &id); getchar();
+    int i = match_id_component(id);
+    if (i>=0){
+    printf("New ID(4 digit): ");
+    scanf("%d", &new_id); getchar();
+    printf("Use '_' instead of space\n");
+    printf("New name: "); fgets(new_name, sizeof(new_name), stdin); new_name[strcspn(new_name, "\n")] = '\0';
+    printf("New value : "); fgets(new_value, sizeof(new_value), stdin); new_value[strcspn(new_value, "\n")] = '\0';
+    printf("Rent/day: "); scanf(" %f", &new_rent);
+    printf("Stock: "); scanf(" %d", &new_stock);
+    component[i].id = new_id;
+    component[i].rent = new_rent;
+    component[i].stock = new_stock;
+    strcpy(component[i].name, new_name);
+    strcpy(component[i].value, new_value);
+    save_component();
+    printf("Component info edited\n");
+    }
+}
+
+void delete_component()
+{   search_component();
+    printf("\n\n      ## Delete Component ##\n");
+    int id;
+    printf("\nEnter exact ID to delete: ");
+    scanf("%d", &id);
+    int i = match_id_component(id);
+if (i>=0){
+    for (int j=i; j < num_component - 1; j++){
+        component[j] = component[j + 1];
+    }
+    num_component--;
+    save_component();
+    printf("Component deleted.\n");
+}
+}
+
+
+void component_menu()
+{   int menu;
+    do
+    {
+        printf("\n     ## Component Management ##\n");
+        printf("1.View all\n");
+        printf("2.Add Component\n");
+        printf("3.Search Component\n");
+        printf("4.Edit Component\n");
+        printf("5.Delete Component\n");
+        printf("Enter 0 to back\n");
+        printf("\nEnter choice: ");
+        scanf(" %d", &menu); getchar();
+
+        switch (menu)
+        {
+        case 0:  break;
+        case 1: view_component();
+        break;
+        case 2:add_component();
+        break;
+        case 3:search_component();
+        break;
+        case 4: edit_component();
+        break;
+        case 5:delete_component();
+        break;
+        default: printf("Invalid choice.\n");
+        }
+    } while(menu !=0);
+}
+
+
+void student_menu()
+{   int menu;
+    do
+    {
+        printf("\n     ## Student Management ##\n");
+        printf("1.View all\n");
+        printf("2.Add Student\n");
+        printf("3.Search Student\n");
+        printf("4.Edit Student\n");
+        printf("5.Delete Student\n");
+        printf("Enter 0 to back\n");
+        printf("\nEnter choice: ");
+        scanf(" %d", &menu); getchar();
+
+        switch (menu)
+        {
+        case 0:   break;
+        case 1: view_student();
+        break;
+        case 2:add_student();
+        break;
+        case 3:search_student();
+        break;
+        case 4: edit_student();
+        break;
+        case 5:delete_student();
+        break;
+        default: printf("Invalid choice.\n");
+        }
+    } while(menu !=0);
+}
+
+
+int main()
+{   load_student();
+    load_component();
+    int menu;
+    do {
+        printf("\n\n#### EEE Lab Component Borrow System ####\n\n");
+        printf("   ### Main Menu ###\n");
+        printf("1.Student Management\n");
+        printf("2.Component Management\n");
+        printf("3.Issue Item\n");
+        printf("4.Return Item and Bill\n");
+        printf("5.View issued item\n");
+        printf("   Enter 0 to exit\n ");
+        printf("\nEnter choice:");
+        scanf(" %d", &menu);
+    
+    
+    switch (menu)
+        {
+        case 0:printf("Exit\n");
+        break;
+        case 1:student_menu();
+        break;
+        case 2: component_menu();
+        break;/*
+        case 3:item_issue();
+        break;
+        case 4:item_return();
+        break;
+        case 5: view_issued();
+        break;*/
+        default: 
+        printf("Invalid Menu\n");
+        }
+    }while (menu!=0);
+
+    return 0;
+}
