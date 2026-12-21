@@ -470,6 +470,9 @@ void title_record(){
     printf("\n%-4s %-7s %-20s %-15s %-8s %-5s\n", "Sl.", "ID", "Student ID","Component ID", "Quantity", "DDMMYYYY");
 }
 
+void title_component_r(){
+    printf("\n%-4s %-7s %-20s %-15s %-8s %-8s\n", "Sl.", "ID", "Name","Value", "Rent/day", "Quantity");
+}
 
 void print_issue(struct Component *p, int i, int sl, int qnt){
     printf("%-4d %-7d %-20s %-15s %-8.2f %-5d\n", sl, p[i].id, p[i].name, p[i].value, p[i].rent, qnt);
@@ -527,11 +530,11 @@ int day_count(int date1, int date2)
 
 
 void issue_component()
-{
+{   
     int id_student,id_component, qnt,date,count=0, c;
     float totalrent=0;
-
-    printf("\nEnter user ID: ");
+    printf("\n  ## Issue Component ##\n\n");
+    printf("\nEnter Student ID: ");
     scanf(" %d", &id_student);
     int s = match_id_student(id_student);
     if (s <0) return;
@@ -540,10 +543,10 @@ void issue_component()
 
     view_component();
     int index = num_record;
-
+    printf("\n  ## Issue Component ##\n\n");
     while (1)
     {
-       printf("Enter exact Component ID(0 to exit): ");
+       printf("Enter Component ID(0 to exit): ");
        scanf(" %d", &id_component);
         if (id_component == 0)
             break;
@@ -571,8 +574,9 @@ void issue_component()
     save_component();
 
     printf("\n    ##Issue Receipt ##\n");
+    title_student();
     print_student(student, s, 1);
-
+    title_component_r();
     for (int i = index; i < num_record; i++)
     {   c = match_id_component(record[i].id_component);
         print_issue(component, c, i-index +1, record[i].qnt);
@@ -625,7 +629,7 @@ void return_component()
         int late = days - 15;
         if (late < 0) late = 0;
         totalrent += ( record[index].qnt * component[c].rent *days);
-        totalfine +=( record[index].qnt* 15 * late);
+        totalfine +=( record[index].qnt* component[c].rent *0.1 * late);
 
         component[c].stock += record[index].qnt;
         returns[count] = index;
@@ -634,7 +638,9 @@ void return_component()
 
     if (count > 0)
     {  printf("\n ## Return Receipt ## \n");
+         title_student();
          print_student(student, s, 1);
+         title_component_r();
         for (int i = 0; i < count; i++)
         {
         c =match_id_component(record[returns[i]].id_component);
@@ -642,6 +648,7 @@ void return_component()
         }
         printf("Return Date: %d\n", date);
         printf("Total rent: Tk %.2f\n", totalrent);
+        printf("Fine: 10%% of rent/day\n");
         printf("Total fine: Tk %.2f\n", totalfine);
         printf("Total to pay: Tk %.2f\n", totalrent + totalfine);
 
@@ -687,6 +694,7 @@ void component_menu()
         default: printf("Invalid choice.\n");
         }
     } while(menu !=0);
+
 }
 
 void student_menu()
@@ -724,7 +732,7 @@ void student_menu()
 
 int login()
 {   char id[20], pass[20];
-    printf("     #### EEE LAB COMPONENT BORROW SYSTEM #####\n\n");
+    printf("     #### EEE LAB COMPONENT BORROW SYSTEM #####");
     for (int i = 1; i<= 3; i++)
     {   printf("Login to continue.\n");
         printf("Enter User ID: ");
@@ -734,7 +742,7 @@ int login()
         if ((strcmp( id, "raihan" )==0 && strcmp(pass, "ra253" ) ==0) ||
             (strcmp( id, "rafi" )==0 && strcmp(pass, "rafi123" ) ==0)||
             (strcmp( id, "farhana" )==0 && strcmp(pass, "farhana123" ) ==0))
-        {   printf("Login successful\nWelcome to:\n");
+        {   printf("Login successful\n\nWelcome to:");
             return 1;
         }
     }
@@ -753,8 +761,8 @@ int main()
     load_record();
     int menu;
     do {
-        printf("\n\n### EEE LAB COMPONENT BORROW SYSTEM ###\n\n");
-        printf("   ### Main Menu ###\n");
+        printf("\n\n   ### EEE LAB COMPONENT BORROW SYSTEM ###");
+        printf("\n\n   ### Main Menu ###\n");
         printf("1.Student Management\n");
         printf("2.Component Management\n");
         printf("3.Issue Item\n");
