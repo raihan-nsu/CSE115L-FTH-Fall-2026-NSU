@@ -24,7 +24,7 @@ void save_student()
 void load_student()
 {   FILE *fptr;
     fptr = fopen ("student.txt", "r");
-    while(fscanf(fptr, "%d %s %s", &student[num_student].id,student[num_student].name, student[num_student].department) !=EOF)
+    while(fscanf(fptr, "%d %s %s", &student[num_student].id,student[num_student].name, student[num_student].department) == 3)
     {
         num_student++;
     }
@@ -34,12 +34,12 @@ void load_student()
 
 void print_student(struct Student *p, int i, int sl)
 {
-    printf("%-6d %-9d %-25.25s %-15.15s\n", sl, p[i].id, p[i].name, p[i].department);
+    printf("%-4d %-7d  %-20s %-10s\n", sl, p[i].id, p[i].name, p[i].department);
 }
 
 void title_student()
 {
-    printf("\n%-6s %-9s %-32s %-7s\n\n", "Sl.No.", "ID", "Name", "Department");
+    printf("\n%-4s %-7s  %-20s %-10s\n", "Sl.", "ID", "Name", "Department");
 }
 
 int match_id_student(int id)
@@ -54,20 +54,20 @@ int match_id_student(int id)
 
 
 void view_student()
-{
-    int i;
+{   printf("\n\n         View Student\n");
     if (num_student == 0){
         printf("No student found\n");
         return;
     }
-    printf("All Student:\n");
     title_student();
-    for (i = 0; i < num_student; i++)
-    print_student(&student[i], i, i+1);
+    for (int i = 0; i < num_student; i++){
+    print_student(student, i, i+1);
+    }
+    printf("\nTotal student: %d\n", num_student);
 }
 
 void add_student()
-{
+{   printf("\n\n       Add Student\n\n");
     int id;
     printf("Enter student ID(7 digit): ");
     scanf(" %d", &id); getchar();
@@ -77,6 +77,7 @@ void add_student()
         return;
     }
     student[num_student].id = id;
+    printf("Use '_' instead of space\n");
     printf("Student name: ");
     fgets(student[num_student].name, sizeof(student[num_student].name), stdin);
     student[num_student].name[strcspn(student[num_student].name, "\n")] = '\0';
@@ -149,7 +150,7 @@ str[7] = '\0';
 }
 if (found ==1)
         {
-        print_student(&student[i],i, i +1);
+        print_student(student,i, i +1);
         count++;
         }
 }
@@ -158,7 +159,8 @@ printf("\nTotal found: %d\n", count);
 
 void search_student()
 {   char key[30];
-    printf("\nEnter ID,name ordepartment(partial or full search):\n");
+    printf("\n\n        Search student\n\n");
+    printf("Enter ID,name or department(partial or full search):\n");
     fgets(key, sizeof(key), stdin); key[strcspn(key, "\n")] = '\0';
     match_student(key);
 }
@@ -166,6 +168,7 @@ void search_student()
 
 void edit_student()
 {   search_student();
+    printf("\n\n       Edit student:\n");
     int id, new_id;
     char new_department[5], new_name[30];
     printf("\nEnter exact ID to edit: ");
@@ -174,6 +177,7 @@ void edit_student()
     if (i>=0){
     printf("New ID(7 digit): ");
     scanf("%d", &new_id); getchar();
+    printf("Use '_' instead of space\n");
     printf("New name: "); fgets(new_name, sizeof(new_name), stdin); new_name[strcspn(new_name, "\n")] = '\0';
     printf("New department : "); fgets(new_department, sizeof(new_department), stdin); new_department[strcspn(new_department, "\n")] = '\0';
     student[i].id = new_id;
@@ -186,6 +190,7 @@ void edit_student()
 
 void delete_student()
 {   search_student();
+    printf("\n\n       Delete student:\n");
     int id;
     printf("\nEnter exact ID to delete: ");
     scanf("%d", &id);
@@ -207,7 +212,7 @@ void main()
     int menu;
     do
     {
-        printf("\n   Student Management\n");
+        printf("\n     Student Management\n\n");
         printf("1.View all\n");
         printf("2.Add Student\n");
         printf("3.Search Student\n");
