@@ -504,7 +504,7 @@ void print_date(int date){
     m=date/10000;
     date= date %10000;
     y= date;
-    printf("%d-%d-%d", d,m,y);
+    printf("%02d-%02d-%04d", d,m,y);
 
 }
 
