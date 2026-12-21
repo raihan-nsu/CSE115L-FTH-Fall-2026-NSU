@@ -1,5 +1,3 @@
-// Without Login
-
 #include<stdio.h>
 #include<string.h>
 
@@ -643,7 +641,6 @@ void return_component()
         c =match_id_component(record[returns[i]].id_component);
             print_return(component, c, i + 1, record[returns[i]].qnt);
         }
-
         printf("Return Date: %d\n", date);
         printf("Total rent: Tk %.2f\n", totalrent);
         printf("Total fine: Tk %.2f\n", totalfine);
@@ -660,7 +657,6 @@ for (int i =0; i < count; i++)
         save_component();
     }
 }
-
 
 void component_menu()
 {   int menu;
@@ -693,7 +689,6 @@ void component_menu()
         }
     } while(menu !=0);
 }
-
 
 void student_menu()
 {   int menu;
@@ -728,13 +723,38 @@ void student_menu()
 }
 
 
+int login()
+{   char id[20], pass[20];
+    printf("     ### EEE LAB COMPONENT BORROW SYSTEM ####\n\n");
+    for (int i = 1; i<= 3; i++)
+    {   printf("Login to continue.\n");
+        printf("Enter User ID: ");
+        fgets(id, sizeof(id), stdin); id[strcspn(id, "\n")] = '\0';
+        printf("Enter Password: ");
+        fgets(pass, sizeof(pass), stdin); pass[strcspn(pass, "\n")] = '\0';
+        if ((strcmp( id, "raihan" )==0 && strcmp(pass, "ra253" ) ==0) ||
+            (strcmp( id, "rafi" )==0 && strcmp(pass, "rafi123" ) ==0)||
+            (strcmp( id, "farhana" )==0 && strcmp(pass, "farhana123" ) ==0))
+        {   printf("Login successful\nWelcome to:\n");
+            return 1;
+        }
+    }
+    return 0;
+}
+
 int main()
-{   load_student();
+{   int pass =login();
+    if(pass ==0){
+        printf("login error");
+        return 0;
+    }
+
+    load_student();
     load_component();
     load_record();
     int menu;
     do {
-        printf("\n\n#### EEE Lab Component Borrow System ####\n\n");
+        printf("\n\n#### EEE LAB COMPONENT BORROW SYSTEM ####\n\n");
         printf("   ### Main Menu ###\n");
         printf("1.Student Management\n");
         printf("2.Component Management\n");
@@ -744,7 +764,6 @@ int main()
         printf("   Enter 0 to exit\n ");
         printf("\nEnter choice:");
         scanf(" %d", &menu);
-    
     
     switch (menu)
         {
