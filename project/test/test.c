@@ -1,5 +1,6 @@
 #include<stdio.h>
 #include<string.h>
+#include<math.h>
 
 #define max_student 1000
 struct Student
@@ -108,7 +109,7 @@ int match_id_student(int id)
     return -1;
 }
 
-void match_student(char key[])
+int match_student(char key[])
 {   int i,j,k,count= 0;
     
     title_student();
@@ -173,7 +174,6 @@ if (found ==1)
         count++;
         }
 }
-printf("\nTotal found: %d\n", count);
 }
 
 
@@ -223,7 +223,8 @@ void search_student()
     printf("\n\n       ## Search Student ##\n\n");
     printf("Enter ID,name or Dpepartment(partial or full search):\n");
     fgets(key, sizeof(key), stdin); key[strcspn(key, "\n")] = '\0';
-    match_student(key);
+    int n = match_student(key);
+    printf("\nTotal found: %d\n", n);
 }
 
 
@@ -288,7 +289,7 @@ int match_id_component(int id)
 }
 
 
-void match_component(char key[])
+int match_component(char key[])
 {   int i,j,k,count= 0;
     
     title_component();
@@ -353,7 +354,6 @@ if (found ==1)
         count++;
         }
 }
-printf("\nTotal found: %d\n", count);
 }
 
 void search_component()
@@ -361,7 +361,8 @@ void search_component()
     printf("\n\n       ## Search Component ##\n\n");
     printf("Enter ID,name or Value(partial or full search):\n");
     fgets(key, sizeof(key), stdin); key[strcspn(key, "\n")] = '\0';
-    match_component(key);
+    int n =match_component(key);
+    printf("\nTotal found: %d\n", n);
 }
 
 
@@ -492,6 +493,17 @@ void view_record()
 }
 
 
+void print_date(int date){
+    int d,m,y;
+    d= date/1000000;
+    date= date %1000000;
+    m=date/10000;
+    date= date %10000;
+    y= date;
+    printf("%d-%d-%d", d,m,y);
+
+}
+
 void issue_component()
 {
     int id_student,id_component, qnt,date,count=0, c;
@@ -544,7 +556,7 @@ void issue_component()
         print_issue(component, c, i-index +1, record[i].qnt);
     }
     printf("Issue Date: ");
-    print_date();
+    print_date(date);
     printf("\nTotal rent/day: Tk %.2f\n", totalrent);
     }
 
