@@ -460,12 +460,22 @@ if (i>=0){
 
 void print_record(struct Record *p, int i, int sl)
 {
-    printf("%-4d %-7d %-20s %-15s %-8.2f %-5d\n", sl, p[i].id, p[i].id_student, p[i].id_component, p[i].qnt, p[i].date);
+    printf("%-4d %-7d %-20d %-15d %-8d %-5d\n", sl, p[i].id, p[i].id_student, p[i].id_component, p[i].qnt, p[i].date);
 }
 
 void title_record()
 {
     printf("\n%-4s %-7s %-20s %-15s %-8s %-5s\n", "Sl.", "ID", "Student ID","Component ID", "Quantity", "DDMMYYYY");
+}
+
+void print_issue(struct Component *p, int i, int sl, int qnt)
+{
+    printf("%-4d %-7d %-20s %-15s %-8.2f %-5d\n", sl, p[i].id, p[i].name, p[i].value, p[i].rent, qnt);
+}
+
+void print_return(struct Component *p, int i, int sl, int qnt)
+{
+    printf("%-4d %-7d %-20s %-15s %-8.2f %-5d\n",sl, p[i].id, p[i].name, p[i].value, p[i].rent, qnt);
 }
 
 void view_record()
@@ -509,6 +519,7 @@ void issue_component()
         scanf(" %d", &qnt);
         if (qnt >0 && qnt <= component[c].stock)
         { 
+        record[num_record].id = num_record + 1;
         record[num_record].id_student = id_student;
         record[num_record].id_component = id_component;
         record[num_record].qnt = qnt;
@@ -530,7 +541,7 @@ void issue_component()
 
     for (int i = index; i < num_record; i++)
     {   c = match_id_component(record[i].id_component);
-        print_component(component, c, i-index +1);
+        print_issue(component, c, i-index +1, record[i].qnt);
     }
     printf("Issue Date: ");
     print_date();
@@ -594,7 +605,7 @@ void return_component()
         for (int i = 0; i < count; i++)
         {
         c =match_id_component(record[returns[i]].id_component);
-            print_component(component, c, i + 1);
+            print_return(component, c, i + 1, record[returns[i]].qnt);
         }
 
         printf("Return Date: %d\n", date);
