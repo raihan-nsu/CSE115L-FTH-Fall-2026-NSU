@@ -20,6 +20,13 @@ struct Component
 }component[max_component];
 int num_component=0;
 
+#define max_record 1000
+struct Record
+{
+    int id, id_student,id_component, qnt,date;
+}record[max_record];
+int num_record=0;
+
 
 void save_student()
 {   FILE *fptr;
@@ -56,6 +63,26 @@ void load_component()
     while(fscanf(fptr, "%d %s %s %f %d", &component[num_component].id,component[num_component].name, component[num_component].value, &component[num_component].rent, &component[num_component].stock) == 5)
     {
         num_component++;
+    }
+    fclose(fptr);
+}
+
+
+void save_record()
+{   FILE *fptr;
+    fptr = fopen("record.txt", "w");
+    for (int i =0; i <num_record; i++){
+        fprintf(fptr,"%d %d %d %d %d\n", record[num_record].id,record[num_record].id_student, record[num_record].id_component, record[num_record].qnt, record[num_component].date);
+    }
+    fclose(fptr);
+}
+
+void load_record()
+{   FILE *fptr;
+    fptr = fopen ("record.txt", "r");
+    while(fscanf(fptr, "%d %d %d %d %d", &record[num_record].id, &record[num_record].id_student, &record[num_record].id_component, &record[num_record].qnt, &record[num_component].date) == 5)
+    {
+        num_record++;
     }
     fclose(fptr);
 }
@@ -431,6 +458,89 @@ if (i>=0){
 }
 
 
+void print_record(struct Record *p, int i, int sl)
+{
+    printf("%-4d %-7d %-20s %-15s %-8.2f %-5d\n", sl, p[i].id, p[i].id_student, p[i].id_component, p[i].qnt, p[i].date);
+}
+
+void title_record()
+{
+    printf("\n%-4s %-7s %-20s %-15s %-8s %-5s\n", "Sl.", "ID", "Student ID","Component ID", "Quantity", "DDMMYYYY");
+}
+
+void view_record()
+{   printf("\n\n       ## View Record ##\n");
+    if (num_record == 0){
+        printf("\nNo Component found\n");
+        return;
+    }
+    title_record();
+    for (int i = 0; i < num_record; i++){
+    print_record(record, i, i+1);
+    }
+    printf("\nTotal Record: %d\n", num_record);
+}
+
+
+void issue_component()
+{
+    int id_student,id_component, qnt,date,count=0, c;
+    float totalrent=0;
+
+    printf("\nEnter user ID: ");
+    scanf(" %d", &id_student);
+    int s = match_id_student(id_student);
+    if (s <0) return;
+    printf("Enter date(DDMMYYYY): ");
+    scanf("%d", &date);
+
+    view_component();
+    int index = num_record;
+
+    while (1)
+    {
+       printf("Enter exact Component ID(0 to exit): ");
+       scanf(" %d", &id_component);
+        if (id_component == 0)
+            break;
+        c = match_id_component(id_component);
+        if (c <0) continue;
+        printf("Quantity: ");
+        scanf(" %d", &qnt);
+        if (qnt >0 && qnt <= component[c].stock)
+        { 
+        record[num_record].id_student = id_student;
+        record[num_record].id_component = id_component;
+        record[num_record].qnt = qnt;
+        record[num_record].date = date;
+        component[c].stock -= qnt;
+        totalrent += qnt *component[c].rent;
+        count++;
+        num_record++;
+    }
+}
+
+  if (count>0)
+    {
+    save_record();
+    save_component();
+
+    printf("\n    ##Issue Receipt ##\n");
+    print_student(student, s, 1);
+
+    for (int i = index; i < num_record; i++)
+    {   c = match_id_component(record[i].id_component);
+        print_component(component, c, i-index +1);
+    }
+    printf("Issue Date: ");
+    print_date();
+    printf("\nTotal rent/day: Tk %.2f\n", totalrent);
+    }
+
+}
+
+
+
 void component_menu()
 {   int menu;
     do
@@ -521,11 +631,11 @@ int main()
         case 1:student_menu();
         break;
         case 2: component_menu();
+        break;
+        case 3:issue_component();
+        break;
+        case 4:return_component();
         break;/*
-        case 3:item_issue();
-        break;
-        case 4:item_return();
-        break;
         case 5: view_issued();
         break;*/
         default: 
