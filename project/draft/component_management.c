@@ -53,53 +53,6 @@ int match_id_component(int id)
 }
 
 
-void view_component()
-{   printf("\n\n       ## View Component ##\n");
-    if (num_component == 0){
-        printf("\nNo Component found\n");
-        return;
-    }
-    title_component();
-    for (int i = 0; i < num_component; i++){
-    print_component(component, i, i+1);
-    }
-    printf("\nTotal Component: %d\n", num_component);
-}
-
-void add_component()
-{   printf("\n\n     ## Add Component ##\n\n");
-    int id,stock;
-    float rent;
-    while(1){
-    printf("Enter Component ID(4 digit)(0 to exit): ");
-    scanf(" %d", &id); getchar();
-    if (id == 0)
-        break;
-    else if (match_id_component(id) != -1)
-    {
-        printf("Component exist\n");
-        return;
-    }
-    component[num_component].id = id;
-    printf("Use '_' instead of space\n");
-    printf("Component name: ");
-    fgets(component[num_component].name, sizeof(component[num_component].name), stdin);
-    component[num_component].name[strcspn(component[num_component].name, "\n")] = '\0';
-    printf("Value: ");
-    fgets(component[num_component].value, sizeof(component[num_component].value), stdin);
-    component[num_component].value[strcspn(component[num_component].value, "\n")] = '\0';
-    printf("Rent/day: ");
-    scanf(" %f", &rent);
-    component[num_component].rent = rent;
-    printf("Stock: ");
-    scanf(" %d", &stock);
-    component[num_component].stock = stock;
-    num_component++;
-    save_component();
-    printf("Component added\n");
-}
-}
-
 void match_component(char key[])
 {   int i,j,k,count= 0;
     
@@ -175,6 +128,55 @@ void search_component()
     fgets(key, sizeof(key), stdin); key[strcspn(key, "\n")] = '\0';
     match_component(key);
 }
+
+
+void view_component()
+{   printf("\n\n       ## View Component ##\n");
+    if (num_component == 0){
+        printf("\nNo Component found\n");
+        return;
+    }
+    title_component();
+    for (int i = 0; i < num_component; i++){
+    print_component(component, i, i+1);
+    }
+    printf("\nTotal Component: %d\n", num_component);
+}
+
+void add_component()
+{   printf("\n\n     ## Add Component ##\n\n");
+    int id,stock;
+    float rent;
+    while(1){
+    printf("Enter Component ID(4 digit)(0 to exit): ");
+    scanf(" %d", &id); getchar();
+    if (id == 0)
+        break;
+    else if (match_id_component(id) != -1)
+    {
+        printf("Component exist\n");
+        return;
+    }
+    component[num_component].id = id;
+    printf("Use '_' instead of space\n");
+    printf("Component name: ");
+    fgets(component[num_component].name, sizeof(component[num_component].name), stdin);
+    component[num_component].name[strcspn(component[num_component].name, "\n")] = '\0';
+    printf("Value: ");
+    fgets(component[num_component].value, sizeof(component[num_component].value), stdin);
+    component[num_component].value[strcspn(component[num_component].value, "\n")] = '\0';
+    printf("Rent/day: ");
+    scanf(" %f", &rent);
+    component[num_component].rent = rent;
+    printf("Stock: ");
+    scanf(" %d", &stock);
+    component[num_component].stock = stock;
+    num_component++;
+    save_component();
+    printf("Component added\n");
+}
+}
+
 
 
 void edit_component()

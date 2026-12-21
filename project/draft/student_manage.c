@@ -52,47 +52,6 @@ int match_id_student(int id)
     return -1;
 }
 
-
-void view_student()
-{   printf("\n\n       ## View Student ##\n");
-    if (num_student == 0){
-        printf("\nNo Student found\n");
-        return;
-    }
-    title_student();
-    for (int i = 0; i < num_student; i++){
-    print_student(student, i, i+1);
-    }
-    printf("\nTotal Student: %d\n", num_student);
-}
-
-void add_student()
-{   printf("\n\n     ## Add Student ##\n\n");
-    int id;
-    while(1){
-    printf("Enter Student ID(7 digit)(0 to exit):\n");
-    scanf(" %d", &id); getchar();
-    if (id == 0)
-        break;
-    else if (match_id_student(id) != -1)
-    {
-        printf("Student exist\n");
-        return;
-    }
-    student[num_student].id = id;
-    printf("Use '_' instead of space\n");
-    printf("Student name: ");
-    fgets(student[num_student].name, sizeof(student[num_student].name), stdin);
-    student[num_student].name[strcspn(student[num_student].name, "\n")] = '\0';
-    printf("Department: ");
-    fgets(student[num_student].department, sizeof(student[num_student].department), stdin);
-    student[num_student].department[strcspn(student[num_student].department, "\n")] = '\0';
-    num_student++;
-    save_student();
-    printf("Student added\n");
-}
-}
-
 void match_student(char key[])
 {   int i,j,k,count= 0;
     
@@ -160,6 +119,48 @@ if (found ==1)
 }
 printf("\nTotal found: %d\n", count);
 }
+
+
+void view_student()
+{   printf("\n\n       ## View Student ##\n");
+    if (num_student == 0){
+        printf("\nNo Student found\n");
+        return;
+    }
+    title_student();
+    for (int i = 0; i < num_student; i++){
+    print_student(student, i, i+1);
+    }
+    printf("\nTotal Student: %d\n", num_student);
+}
+
+void add_student()
+{   printf("\n\n     ## Add Student ##\n\n");
+    int id;
+    while(1){
+    printf("Enter Student ID(7 digit)(0 to exit):\n");
+    scanf(" %d", &id); getchar();
+    if (id == 0)
+        break;
+    else if (match_id_student(id) != -1)
+    {
+        printf("Student exist\n");
+        return;
+    }
+    student[num_student].id = id;
+    printf("Use '_' instead of space\n");
+    printf("Student name: ");
+    fgets(student[num_student].name, sizeof(student[num_student].name), stdin);
+    student[num_student].name[strcspn(student[num_student].name, "\n")] = '\0';
+    printf("Department: ");
+    fgets(student[num_student].department, sizeof(student[num_student].department), stdin);
+    student[num_student].department[strcspn(student[num_student].department, "\n")] = '\0';
+    num_student++;
+    save_student();
+    printf("Student added\n");
+}
+}
+
 
 void search_student()
 {   char key[30];

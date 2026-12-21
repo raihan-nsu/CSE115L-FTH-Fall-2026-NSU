@@ -125,8 +125,8 @@ int main()
     int menu;
 
     do {
-        printf("Main Menu\n\n");
-        printf("1.User Management\n");
+        printf("   ### Main Menu ###\n\n");
+        printf("1.Student Management\n");
         printf("2.Lab Resources Management\n");
         printf("3.Issue Item\n");
         printf("4.Return Item and Bill\n");
