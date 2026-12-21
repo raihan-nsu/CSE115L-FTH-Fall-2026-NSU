@@ -80,7 +80,7 @@ void save_record()
 void load_record()
 {   FILE *fptr;
     fptr = fopen ("record.txt", "r");
-    while(fscanf(fptr, "%d %d %d %d %d", &record[num_record].id, &record[num_record].id_student, &record[num_record].id_component, &record[num_record].qnt, &record[num_component].date) == 5)
+    while(fscanf(fptr, "%d %d %d %d %d", &record[num_record].id, &record[num_record].id_student, &record[num_record].id_component, &record[num_record].qnt, &record[num_record].date) == 5)
     {
         num_record++;
     }
@@ -684,6 +684,7 @@ void student_menu()
 int main()
 {   load_student();
     load_component();
+    load_record();
     int menu;
     do {
         printf("\n\n#### EEE Lab Component Borrow System ####\n\n");
