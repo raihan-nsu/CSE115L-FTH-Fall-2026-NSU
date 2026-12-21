@@ -72,7 +72,7 @@ void save_record()
 {   FILE *fptr;
     fptr = fopen("record.txt", "w");
     for (int i =0; i <num_record; i++){
-        fprintf(fptr,"%d %d %d %d %d\n", record[num_record].id,record[num_record].id_student, record[num_record].id_component, record[num_record].qnt, record[num_component].date);
+        fprintf(fptr,"%d %d %d %d %d\n", record[i].id,record[i].id_student, record[i].id_component, record[i].qnt, record[i].date);
     }
     fclose(fptr);
 }
