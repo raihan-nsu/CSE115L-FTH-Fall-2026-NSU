@@ -174,6 +174,8 @@ if (found ==1)
         count++;
         }
 }
+return count;
+
 }
 
 
@@ -354,6 +356,8 @@ if (found ==1)
         count++;
         }
 }
+return count;
+
 }
 
 void search_component()
@@ -504,6 +508,26 @@ void print_date(int date){
 
 }
 
+int day_count(int date1, int date2)
+{
+    int d1,m1,y1,d2,m2,y2;
+    d1= date1/1000000;
+    date1= date1 %1000000;
+    m1=date1/10000;
+    date1= date1 %10000;
+    y1= date1;
+    d2= date2/1000000;
+    date2= date2 %1000000;
+    m2=date2/10000;
+    date2= date2 %10000;
+    y2= date2;
+
+    int days1= d1 + m1*30+ y1*365;
+    int days2= d2 + m2*30+ y2*365;
+
+    return days2 - days1;
+}
+
 void issue_component()
 {
     int id_student,id_component, qnt,date,count=0, c;
@@ -600,7 +624,7 @@ void return_component()
         }
 
         if (index< 0) continue;
-        int days =count_days(record[index].date, date);
+        int days =day_count(record[index].date, date);
         int late = days - 15;
         if (late < 0) late = 0;
         totalrent += ( record[index].qnt * component[c].rent *days);
