@@ -540,6 +540,80 @@ void issue_component()
 }
 
 
+void return_component()
+{
+    int id_student, id_component, date;
+    int count = 0, c;
+    int returns[max_record];
+    float totalrent = 0, totalfine = 0;
+
+    printf("\nEnter student ID: ");
+    scanf("%d", &id_student);
+    int s = match_id_student(id_student);
+    if (s < 0) return;
+    printf("Enter return date(DDMMYYYY): ");
+    scanf("%d", &date);
+
+    view_issued_component(id_student);
+
+    while (1)
+    {
+        printf("Enter Component ID to return (0 to exit): ");
+        scanf("%d", &id_component);
+        if (id_component == 0)
+            break;
+        c = match_id_component(id_component);
+        if (c < 0) continue;
+
+        int index = -1;
+
+        for (int i =0; i<num_record; i++)
+        {
+            if (record[i].id_student == id_student && record[i].id_component == id_component)
+            {
+                index = i;
+                break;
+            }
+        }
+
+        if (index< 0) continue;
+        int days =count_days(record[index].date, date);
+        int late = days - 15;
+        if (late < 0) late = 0;
+        totalrent += ( record[index].qnt * component[c].rent *days);
+        totalfine +=( record[index].qnt* 15 * late);
+
+        component[c].stock += record[index].qnt;
+        returns[count] = index;
+        count++;
+    }
+
+    if (count > 0)
+    {  printf("\n ## Return Receipt ## \n");
+         print_student(student, s, 1);
+        for (int i = 0; i < count; i++)
+        {
+        c =match_id_component(record[returns[i]].id_component);
+            print_component(component, c, i + 1);
+        }
+
+        printf("Return Date: %d\n", date);
+        printf("Total rent: Tk %.2f\n", totalrent);
+        printf("Total fine: Tk %.2f\n", totalfine);
+        printf("Total to pay: Tk %.2f\n", totalrent + totalfine);
+
+for (int i =0; i < count; i++)
+{
+    int j=returns[i] - i;
+    for (int k = j; k < num_record - 1; k++)
+        record[k] = record[k + 1];
+    num_record--;
+}
+        save_record();
+        save_component();
+    }
+}
+
 
 void component_menu()
 {   int menu;
