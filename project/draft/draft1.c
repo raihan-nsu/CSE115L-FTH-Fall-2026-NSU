@@ -90,11 +90,11 @@ void load_record()
 
 
 void print_student(struct Student *p, int i, int sl){
-    printf("%-4d %-7d  %-20s %-10s\n", sl, p[i].id, p[i].name, p[i].department);
+    printf("%-4d %-7d  %-30s %-10s\n", sl, p[i].id, p[i].name, p[i].department);
 }
 
 void title_student(){
-    printf("\n%-4s %-7s  %-20s %-10s\n", "Sl.", "ID", "Name", "Department");
+    printf("\n%-4s %-7s  %-30s %-10s\n", "Sl.", "ID", "Name", "Department");
 }
 
 int match_id_student(int id)
@@ -270,11 +270,11 @@ if (i>=0){
 
 
 void print_component(struct Component *p, int i, int sl){
-    printf("%-4d %-7d %-20s %-15s %-8.2f %-5d\n", sl, p[i].id, p[i].name, p[i].value, p[i].rent, p[i].stock);
+    printf("%-4d %-7d %-30s %-15s %-8.2f %-5d\n", sl, p[i].id, p[i].name, p[i].value, p[i].rent, p[i].stock);
 }
 
 void title_component(){
-    printf("\n%-4s %-7s %-20s %-15s %-8s %-5s\n", "Sl.", "ID", "Name","Value", "Rent/day", "Stock");
+    printf("\n%-4s %-7s %-30s %-15s %-8s %-5s\n", "Sl.", "ID", "Name","Value", "Rent/day", "Stock");
 }
 
 
@@ -463,23 +463,23 @@ if (i>=0){
 
 
 void print_record(struct Record *p, int i, int sl){
-   printf("%-4d %-7d %-20d %-15d %-8d %-5d\n", sl, p[i].id, p[i].id_student, p[i].id_component, p[i].qnt, p[i].date);
+   printf("%-4d %-7d %-7d %-10d %-8d %-8d\n", sl, p[i].id, p[i].id_student, p[i].id_component, p[i].qnt, p[i].date);
 }
 
 void title_record(){
-    printf("\n%-4s %-7s %-20s %-15s %-8s %-5s\n", "Sl.", "ID", "Student ID","Component ID", "Quantity", "DDMMYYYY");
+    printf("\n%-4s %-7s %-7s %-10s %-8s %-8s\n", "Sl.", "ID", "Student ID","Component ID", "Quantity", "DDMMYYYY");
 }
 
 void title_component_r(){
-    printf("\n%-4s %-7s %-20s %-15s %-8s %-8s\n", "Sl.", "ID", "Name","Value", "Rent/day", "Quantity");
+    printf("\n%-4s %-7s %-30s %-15s %-8s %-8s\n", "Sl.", "ID", "Name","Value", "Rent/day", "Quantity");
 }
 
 void print_issue(struct Component *p, int i, int sl, int qnt){
-    printf("%-4d %-7d %-20s %-15s %-8.2f %-5d\n", sl, p[i].id, p[i].name, p[i].value, p[i].rent, qnt);
+    printf("%-4d %-7d %-30s %-15s %-8.2f %-5d\n", sl, p[i].id, p[i].name, p[i].value, p[i].rent, qnt);
 }
 
 void print_return(struct Component *p, int i, int sl, int qnt){
-    printf("%-4d %-7d %-20s %-15s %-8.2f %-5d\n",sl, p[i].id, p[i].name, p[i].value, p[i].rent, qnt);
+    printf("%-4d %-7d %-30s %-15s %-8.2f %-5d\n",sl, p[i].id, p[i].name, p[i].value, p[i].rent, qnt);
 }
 
 
@@ -533,7 +533,7 @@ void issue_component()
 {   
     int id_student,id_component, qnt,date,count=0, c;
     float totalrent=0;
-    printf("\n  ## Issue Component ##\n\n");
+    printf("\n  ## Issue Component ##\n");
     printf("\nEnter Student ID: ");
     scanf(" %d", &id_student);
     int s = match_id_student(id_student);
@@ -732,7 +732,7 @@ void student_menu()
 
 int login()
 {   char id[20], pass[20];
-    printf("     #### EEE LAB COMPONENT BORROW SYSTEM #####");
+    printf("     #### EEE LAB COMPONENT BORROWING SYSTEM #####");
     for (int i = 1; i<= 3; i++)
     {   printf("Login to continue.\n");
         printf("Enter User ID: ");
@@ -761,7 +761,7 @@ int main()
     load_record();
     int menu;
     do {
-        printf("\n\n   ### EEE LAB COMPONENT BORROW SYSTEM ###");
+        printf("\n\n   ### EEE LAB COMPONENT BORROWING SYSTEM ###");
         printf("\n\n   ### Main Menu ###\n");
         printf("1.Student Management\n");
         printf("2.Component Management\n");
