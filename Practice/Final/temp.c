@@ -1,18 +1,18 @@
 #include <stdio.h>
 
-int functionA(int n); 
+int functionA(int x,int n); 
 
 int main() {
-    int fact = functionA(4);
-    printf("Sum = %d\n", fact);
+    int fact = functionA(2,3);
+    printf("Power = %d\n", fact);
     return 0;
 }
 
-int functionA(int n) {
+int functionA(int x,int n) {
     if (n <= 1) {
-        return 1;
+        return x;
     } else {
         printf("n = %d\n", n);
-        return n * functionA(n - 1);
+        return x * functionA(x, n - 1);
     }
 }
