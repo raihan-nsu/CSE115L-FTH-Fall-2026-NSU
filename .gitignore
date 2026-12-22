@@ -1,11 +1,17 @@
 *.exe
 *.o
 *.build
+.build\
 .exe
 .o
 *desktop.ini
 /.vscode
+.vscode\
 /build
+build\
+tmp\
+.tmp\
+.temp\
 /tmp
 /.tmp
 */tmp
