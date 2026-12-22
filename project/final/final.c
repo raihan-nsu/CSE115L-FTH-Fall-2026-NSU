@@ -40,7 +40,7 @@ void save_student()
 void load_student()
 {   FILE *fptr;
     fptr = fopen ("student.txt", "r");
-    while(fscanf(fptr, "%d %s %s", &student[num_student].id,student[num_student].name, student[num_student].department) == 3)
+    while(fscanf(fptr, "%d %s %s", &student[num_student].id,student[num_student].name, student[num_student].department) !=EOF)
     {
         num_student++;
     }
@@ -61,7 +61,7 @@ void save_component()
 void load_component()
 {   FILE *fptr;
     fptr = fopen ("component.txt", "r");
-    while(fscanf(fptr, "%d %s %s %f %d", &component[num_component].id,component[num_component].name, component[num_component].value, &component[num_component].rent, &component[num_component].stock) == 5)
+    while(fscanf(fptr, "%d %s %s %f %d", &component[num_component].id,component[num_component].name, component[num_component].value, &component[num_component].rent, &component[num_component].stock) !=EOF)
     {
         num_component++;
     }
@@ -81,7 +81,7 @@ void save_record()
 void load_record()
 {   FILE *fptr;
     fptr = fopen ("record.txt", "r");
-    while(fscanf(fptr, "%d %d %d %d %d", &record[num_record].id, &record[num_record].id_student, &record[num_record].id_component, &record[num_record].qnt, &record[num_record].date) == 5)
+    while(fscanf(fptr, "%d %d %d %d %d", &record[num_record].id, &record[num_record].id_student, &record[num_record].id_component, &record[num_record].qnt, &record[num_record].date) !=EOF)
     {
         num_record++;
     }
@@ -195,7 +195,7 @@ void add_student()
 {   printf("\n\n     ## Add Student ##\n\n");
     int id;
     while(1){
-    printf("Enter Student ID(7 digit)(0 to exit):\n");
+    printf("Enter Student ID(7 digit)(0 to exit):");
     scanf(" %d", &id); getchar();
     if (id == 0)
         break;
@@ -258,7 +258,7 @@ void delete_student()
     printf("\nEnter exact ID to delete: ");
     scanf("%d", &id);
     int i = match_id_student(id);
-if (i>=0){
+    if (i>=0){
     for (int j=i; j < num_student - 1; j++){
         student[j] = student[j + 1];
     }
@@ -463,11 +463,11 @@ if (i>=0){
 
 
 void print_record(struct Record *p, int i, int sl){
-   printf("%-4d %-7d %-7d %-10d %-8d %-8d\n", sl, p[i].id, p[i].id_student, p[i].id_component, p[i].qnt, p[i].date);
+   printf("%-5d %-5d %-12d %-14d %-9d %08d\n", sl, p[i].id, p[i].id_student, p[i].id_component, p[i].qnt, p[i].date);
 }
 
 void title_record(){
-    printf("\n%-4s %-7s %-7s %-10s %-8s %-8s\n", "Sl.", "ID", "Student ID","Component ID", "Quantity", "DDMMYYYY");
+    printf("\n%-5s %-5s %-12s %-14s %-9s %-8s\n", "Sl.", "ID", "Student ID","Component ID", "Quantity", "DDMMYYYY");
 }
 
 void title_component_r(){
@@ -602,8 +602,15 @@ void return_component()
     if (s < 0) return;
     printf("Enter return date(DDMMYYYY): ");
     scanf("%d", &date);
-    
-    view_record();
+    title_record();
+    for(int i =0; i< num_record; i++)
+    {
+        if (record[i].id_student ==id_student)
+        {
+            print_record(record, i,i+1);
+        }
+        
+    }
     while (1)
     {
         printf("Enter Component ID to return (0 to exit): ");
@@ -629,7 +636,7 @@ void return_component()
         int late = days - 15;
         if (late < 0) late = 0;
         totalrent += ( record[index].qnt * component[c].rent *days);
-        totalfine +=( record[index].qnt* component[c].rent *0.1 * late);
+        totalfine +=( record[index].qnt* component[c].rent *0.2 * late);
 
         component[c].stock += record[index].qnt;
         returns[count] = index;
@@ -646,9 +653,10 @@ void return_component()
         c =match_id_component(record[returns[i]].id_component);
             print_return(component, c, i + 1, record[returns[i]].qnt);
         }
-        printf("Return Date: %d\n", date);
+        printf("\nReturn Date: ");
+        print_date(date);
         printf("Total rent: Tk %.2f\n", totalrent);
-        printf("Fine: 10%% of rent/day\n");
+        printf("Fine: 20%% of rent/day\n");
         printf("Total fine: Tk %.2f\n", totalfine);
         printf("Total to pay: Tk %.2f\n", totalrent + totalfine);
 
@@ -734,7 +742,7 @@ int login()
 {   char id[20], pass[20];
     printf("     #### EEE LAB COMPONENT BORROWING SYSTEM #####");
     for (int i = 1; i<= 3; i++)
-    {   printf("Login to continue.\n");
+    {   printf("\nLogin to continue.\n");
         printf("Enter User ID: ");
         fgets(id, sizeof(id), stdin); id[strcspn(id, "\n")] = '\0';
         printf("Enter Password: ");

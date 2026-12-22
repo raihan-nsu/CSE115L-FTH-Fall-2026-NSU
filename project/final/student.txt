@@ -24,7 +24,6 @@
 2412040 Abdullah_Al_Mahmud EEE
 2421134 Rifah_Tasnia EEE
 2422695 Rahnuma_Rinvi_Arpa CSE
-2412077 Abdullah_Al_Asad EEE
 2014052 Sakib_Al_Ferdaus CSE
 2521966 Muyeed_Hossain EEE
 2413399 Md._Nabil_Shahad EEE
@@ -40,3 +39,4 @@
 2511243 Md._Mahmudul_Hasan_Sabit EEE
 2411903 Md_Mehedi_Hasan_Siyam CSE
 2412303 Md._Istiak_Rayhan EEE
+2532290 Salman_khan EEE

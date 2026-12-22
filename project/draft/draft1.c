@@ -40,7 +40,7 @@ void save_student()
 void load_student()
 {   FILE *fptr;
     fptr = fopen ("student.txt", "r");
-    while(fscanf(fptr, "%d %s %s", &student[num_student].id,student[num_student].name, student[num_student].department) == 3)
+    while(fscanf(fptr, "%d %s %s", &student[num_student].id,student[num_student].name, student[num_student].department) !=EOF)
     {
         num_student++;
     }
@@ -61,7 +61,7 @@ void save_component()
 void load_component()
 {   FILE *fptr;
     fptr = fopen ("component.txt", "r");
-    while(fscanf(fptr, "%d %s %s %f %d", &component[num_component].id,component[num_component].name, component[num_component].value, &component[num_component].rent, &component[num_component].stock) == 5)
+    while(fscanf(fptr, "%d %s %s %f %d", &component[num_component].id,component[num_component].name, component[num_component].value, &component[num_component].rent, &component[num_component].stock) !=EOF)
     {
         num_component++;
     }
@@ -81,7 +81,7 @@ void save_record()
 void load_record()
 {   FILE *fptr;
     fptr = fopen ("record.txt", "r");
-    while(fscanf(fptr, "%d %d %d %d %d", &record[num_record].id, &record[num_record].id_student, &record[num_record].id_component, &record[num_record].qnt, &record[num_record].date) == 5)
+    while(fscanf(fptr, "%d %d %d %d %d", &record[num_record].id, &record[num_record].id_student, &record[num_record].id_component, &record[num_record].qnt, &record[num_record].date) !=EOF)
     {
         num_record++;
     }
@@ -463,11 +463,11 @@ if (i>=0){
 
 
 void print_record(struct Record *p, int i, int sl){
-   printf("%-4d %-7d %-7d %-10d %-8d %-8d\n", sl, p[i].id, p[i].id_student, p[i].id_component, p[i].qnt, p[i].date);
+   printf("%-5d %-5d %-12d %-14d %-9d %08d\n", sl, p[i].id, p[i].id_student, p[i].id_component, p[i].qnt, p[i].date);
 }
 
 void title_record(){
-    printf("\n%-4s %-7s %-7s %-10s %-8s %-8s\n", "Sl.", "ID", "Student ID","Component ID", "Quantity", "DDMMYYYY");
+    printf("\n%-5s %-5s %-12s %-14s %-9s %-8s\n", "Sl.", "ID", "Student ID","Component ID", "Quantity", "DDMMYYYY");
 }
 
 void title_component_r(){
@@ -654,7 +654,7 @@ void return_component()
 
 for (int i =0; i < count; i++)
 {
-    int j=returns[i] - i;
+    int j=returns[i] -i;
     for (int k = j; k < num_record - 1; k++)
         record[k] = record[k + 1];
     num_record--;
