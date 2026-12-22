@@ -17,7 +17,6 @@
 2522362 Mahika_Ahmed EEE
 2513035 Fahim_Noor_Chowdhury EEE
 2231175 Sajidur_Rahman_Sabbir CSE
-2511123 Sabik_Ibne_Hakim EEE
 2521399 Shafin_Ahmed EEE
 2521383 Mohaiminul_Islam CSE
 2423386 Tarfi_Ahnaf_Rahman EEE
