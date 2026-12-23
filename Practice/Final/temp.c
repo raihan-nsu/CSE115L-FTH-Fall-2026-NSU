@@ -1,18 +1,25 @@
+
 #include <stdio.h>
 
-int functionA(int x,int n); 
+int main()
+{
+    int num[10];
+    int i, max=0, min=0;
 
-int main() {
-    int fact = functionA(2,3);
-    printf("Power = %d\n", fact);
-    return 0;
-}
+    for (i = 0; i < 10; i++)
+    {
+        printf("Enter number: ");
+        scanf("%d", &num[i]);
+     if (num[i] > max)
+            max = num[i];
 
-int functionA(int x,int n) {
-    if (n <= 1) {
-        return x;
-    } else {
-        printf("n = %d\n", n);
-        return x * functionA(x, n - 1);
+    else if (num[i] < min)
+            min = num[i];
     }
+
+    printf("Maximum = %d\n", max);
+    printf("Minimum = %d\n", min);
+    printf("Range = %d\n", max - min);
+
+    return 0;
 }
